@@ -38,7 +38,15 @@ public class EnemySpawner : MonoBehaviour
         waveNumber++;
         waveText.text = "wave: " + waveNumber;
 
-        int enemyCount = 5 + (waveNumber - 1) * 3;
+        int enemyCount;
+        if (waveNumber <= 4)
+        {
+            enemyCount = 4 + (waveNumber - 1) % 2 * 2;
+        }
+        else
+        {
+            enemyCount = 8 + (waveNumber - 5) * 3;
+        }
         enemiesRemaining = enemyCount;
 
         Debug.Log("Wave " + waveNumber + " started!");
@@ -55,7 +63,7 @@ public class EnemySpawner : MonoBehaviour
             if (waveNumber > 1)
             {
                 int maxSize = Mathf.Min(
-                    maxGroupSize,
+                    GetMaxGroupSize(),
                     enemyCount - spawned
                 );
 
@@ -66,16 +74,7 @@ public class EnemySpawner : MonoBehaviour
             int rightCount = 0;
             for (int i = 0; i < groupSize; i++)
             {
-                bool spawnLeft;
-
-                if (waveNumber == 1)
-                {
-                    spawnLeft = tutorialLeft;
-                }
-                else
-                {
-                    spawnLeft = Random.value < 0.5f;
-                }
+                bool spawnLeft = ChooseSpawnSide();
 
                 float offset;
 
@@ -156,7 +155,17 @@ public class EnemySpawner : MonoBehaviour
         GameObject prefab = enemyPrefab;
         bool isFlying = false;
 
-        int availableTypes = Mathf.Min(waveNumber, 4);
+        int availableTypes = 1;
+        if (waveNumber >= 6)
+            availableTypes = 2;
+
+        if (waveNumber >= 8)
+            availableTypes = 3;
+
+        if (waveNumber >= 10)
+            availableTypes = 4;
+
+            
         int enemyType = Random.Range(0, availableTypes);
 
         if (enemyType == 1 && runnerEnemyPrefab != null)
@@ -190,5 +199,30 @@ public class EnemySpawner : MonoBehaviour
     public void EnemyRemoved()
     {
         enemiesRemaining--;
+    }
+
+    private bool ChooseSpawnSide()
+    {
+        // Waves 1 and 2: Left only
+        if (waveNumber <= 2)
+            return true;
+
+        // Waves 3 and 4: Right only
+        if (waveNumber <= 4)
+            return false;
+
+        // Wave 5 onwards: Random side
+        return Random.value < 0.5f;
+    }
+
+    private int GetMaxGroupSize()
+    {
+        if (waveNumber <= 6)   
+            return 1;
+
+        if (waveNumber <= 8)
+            return 2;
+
+        return maxGroupSize;
     }
 }
