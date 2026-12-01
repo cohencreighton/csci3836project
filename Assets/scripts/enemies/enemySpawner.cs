@@ -4,6 +4,9 @@ using TMPro;
 
 public class EnemySpawner : MonoBehaviour
 {
+    [SerializeField] private GameObject leftTutorialGroup;
+    [SerializeField] private GameObject rightTutorialGroup;
+    [SerializeField] private float tutorialDuration = 6f;
     [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private Transform leftSpawnPoint;
     [SerializeField] private Transform rightSpawnPoint;
@@ -20,11 +23,21 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private float groupSpacing = 0.7f;
 
     private int waveNumber = 0;
+    public static bool skipTutorial = false;
+    public int CompletedRounds { get; private set; } = 0;
     private int enemiesRemaining = 0;
     private Camera mainCamera;
 
     private void Start()
     {
+        leftTutorialGroup.SetActive(false);
+        rightTutorialGroup.SetActive(false);
+
+        if (skipTutorial)
+        {
+            waveNumber = 4;
+        }
+
         StartCoroutine(StartNextWave());
     }
 
@@ -36,7 +49,28 @@ public class EnemySpawner : MonoBehaviour
     private IEnumerator StartNextWave()
     {
         waveNumber++;
-        waveText.text = "wave: " + waveNumber;
+        waveText.gameObject.SetActive(waveNumber > 4);
+
+        if (waveNumber > 4)
+        {
+            waveText.text ="     "+(waveNumber - 4);
+        }
+
+        if (waveNumber == 1 && leftTutorialGroup != null)
+        {
+            leftTutorialGroup.SetActive(true);
+
+            yield return new WaitForSeconds(tutorialDuration);
+
+            leftTutorialGroup.SetActive(false);
+        }else if (waveNumber == 3 && rightTutorialGroup != null)
+        {
+            rightTutorialGroup.SetActive(true);
+
+            yield return new WaitForSeconds(tutorialDuration);
+
+            rightTutorialGroup.SetActive(false);
+        }
 
         int enemyCount;
         if (waveNumber <= 4)
@@ -50,6 +84,11 @@ public class EnemySpawner : MonoBehaviour
         enemiesRemaining = enemyCount;
 
         Debug.Log("Wave " + waveNumber + " started!");
+
+        if (waveNumber > 4)
+        {
+            CompletedRounds++;
+        }
 
         int spawned = 0;
 
@@ -224,5 +263,12 @@ public class EnemySpawner : MonoBehaviour
             return 2;
 
         return maxGroupSize;
+    }
+
+    [RuntimeInitializeOnLoadMethod(
+    RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetTutorial()
+    {
+        skipTutorial = false;
     }
 }

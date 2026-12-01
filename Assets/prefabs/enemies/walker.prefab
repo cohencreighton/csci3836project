@@ -10,8 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 2362448617217673964}
   - component: {fileID: 2884419688434416938}
-  - component: {fileID: 5202694100241126776}
   - component: {fileID: -1831953867554799336}
+  - component: {fileID: 3083093230982577270}
+  - component: {fileID: 5572848671780807}
   m_Layer: 0
   m_Name: walker
   m_TagString: Untagged
@@ -83,8 +84,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_Sprite: {fileID: 7731319858029216335, guid: c22d3ccca3c9f4394887317b90eabffe, type: 3}
+  m_Color: {r: 0.7, g: 0.7, b: 0.7, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -94,8 +95,51 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!61 &5202694100241126776
-BoxCollider2D:
+--- !u!114 &-1831953867554799336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5523734988176256435}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: add4940de78bf44ab8fb9c52a4802d87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyController
+  speed: 2
+  maxHealth: 3
+  animationSpeed: 1
+  deathEffectScale: 1
+  deathEffectPrefab: {fileID: 1033262580860108186, guid: 576438b09c5de42dd90a5cf967aeb337, type: 3}
+  attackDistance: 0.8
+  damage: 4
+  isFlying: 0
+  flashDuration: 0.1
+--- !u!95 &3083093230982577270
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5523734988176256435}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 8c835725562ab4dd1a207c78706bc7ad, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!60 &5572848671780807
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -131,25 +175,31 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    pivot: {x: 0.5, y: 0}
+    oldSize: {x: 5.0666666, y: 3.3333333}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
-  m_EdgeRadius: 0
---- !u!114 &-1831953867554799336
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5523734988176256435}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: add4940de78bf44ab8fb9c52a4802d87, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyController
-  speed: 2
+  m_Points:
+    m_Paths:
+    - - {x: 2.5333335, y: 2.266667}
+      - {x: 0.36654896, y: 2.7347085}
+      - {x: -0.5166135, y: 2.809258}
+      - {x: -0.8000001, y: 2.9154494}
+      - {x: -1.7802567, y: 2.9586544}
+      - {x: -1.881541, y: 2.9135904}
+      - {x: -2.5333335, y: 2.8000002}
+      - {x: -2.641346, y: 2.385917}
+      - {x: -2.5333335, y: 1.9333334}
+      - {x: -2.3333335, y: 1.6000001}
+      - {x: -1.2572296, y: 1.6305572}
+      - {x: -1.0703852, y: 0.9962816}
+      - {x: -0.58119977, y: 0.96283454}
+      - {x: -0.103143275, y: 1.055511}
+      - {x: -1, y: 0}
+      - {x: 1.6666667, y: 0}
+      - {x: 1.3463484, y: 1.3024344}
+      - {x: 2.5333335, y: 1.8000001}
+  m_UseDelaunayMesh: 1

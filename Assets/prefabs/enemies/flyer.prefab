@@ -10,8 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 2362448617217673964}
   - component: {fileID: 2884419688434416938}
-  - component: {fileID: 5202694100241126776}
   - component: {fileID: -1831953867554799336}
+  - component: {fileID: 8452371136656575751}
+  - component: {fileID: 3838927332680423714}
   m_Layer: 0
   m_Name: flyer
   m_TagString: Untagged
@@ -83,8 +84,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 0.8431373, b: 0, a: 1}
+  m_Sprite: {fileID: 3223300039701554705, guid: d11ca46c98b1e4f49a5b3fd0eaf37cde, type: 3}
+  m_Color: {r: 0.7, g: 0.7, b: 0.7, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -94,8 +95,50 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!61 &5202694100241126776
-BoxCollider2D:
+--- !u!114 &-1831953867554799336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5523734988176256435}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: add4940de78bf44ab8fb9c52a4802d87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyController
+  speed: 3
+  maxHealth: 2
+  animationSpeed: 1
+  deathEffectPrefab: {fileID: 1033262580860108186, guid: 576438b09c5de42dd90a5cf967aeb337, type: 3}
+  attackDistance: 0.8
+  damage: 1
+  isFlying: 1
+  flashDuration: 0.1
+--- !u!95 &8452371136656575751
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5523734988176256435}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 8d57d19893eaa44d0b5b582f7a65fa22, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!60 &3838927332680423714
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -132,28 +175,32 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 3.3333333, y: 3.3333333}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
-  m_EdgeRadius: 0
---- !u!114 &-1831953867554799336
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5523734988176256435}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: add4940de78bf44ab8fb9c52a4802d87, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyController
-  speed: 2
-  maxHealth: 3
-  attackDistance: 0.8
-  damage: 1
-  isFlying: 1
+  m_Points:
+    m_Paths:
+    - - {x: 0.32443163, y: 1.1681731}
+      - {x: -0.13333334, y: 1.2174199}
+      - {x: -0.3244317, y: 0.39430273}
+      - {x: -0.71589243, y: 0.584772}
+      - {x: -0.3942453, y: 0.9353697}
+      - {x: -0.4666667, y: 1.2666668}
+      - {x: -1.5448427, y: 0.893581}
+      - {x: -1.6666667, y: -0.86666673}
+      - {x: -1.2685261, y: -0.23860049}
+      - {x: -0.99035, y: -0.015935421}
+      - {x: -0.70050985, y: -0.12045169}
+      - {x: -0.22445896, y: -0.63012743}
+      - {x: -0.06961352, y: -0.5680652}
+      - {x: 0.18454395, y: -0.9660717}
+      - {x: 0.72849023, y: -0.9635684}
+      - {x: 0.53555894, y: -0.34059545}
+      - {x: 1.1147629, y: 0.105477735}
+      - {x: 0.9634345, y: 0.25584733}
+      - {x: 0.8366154, y: 0.2340973}
+      - {x: 0.22914243, y: 0.28690737}
+  m_UseDelaunayMesh: 1

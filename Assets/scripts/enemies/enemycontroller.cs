@@ -5,7 +5,9 @@ public class EnemyController : MonoBehaviour
 {
     [SerializeField] private float speed = 2f;
     [SerializeField] private int maxHealth = 3;
-
+    [SerializeField] private float animationSpeed = 1f;
+    [SerializeField] private float deathEffectScale = 1f;
+    [SerializeField] private GameObject deathEffectPrefab;
     [SerializeField] private float attackDistance = 0.8f;
     [SerializeField] private int damage = 1;
     [SerializeField] private bool isFlying = false;
@@ -32,48 +34,61 @@ public class EnemyController : MonoBehaviour
         {
             originalColor = spriteRenderer.color;
         }
+        Animator animator = GetComponent<Animator>();
+
+        if (animator != null)
+        {
+            animator.speed = animationSpeed;
+        }
     }
 
     private void Update()
     {
-        if (isDying)
-        return;
+        if (isDying || tower == null)
+            return;
 
         Vector3 direction;
 
         if (isFlying)
         {
-            // Flying enemies move toward the tower.
             direction = tower.transform.position - transform.position;
             direction.z = 0f;
         }
         else
         {
-            // Ground enemies stay at their current height.
             float horizontalDirection =
                 Mathf.Sign(tower.transform.position.x - transform.position.x);
 
             direction = new Vector3(horizontalDirection, 0f, 0f);
-        }   
+        }
 
-        transform.position +=
-            direction.normalized * speed * Time.deltaTime;
+        // Face the direction of movement.
+        Vector3 scale = transform.localScale;
 
-        transform.position +=
-            direction.normalized * speed * Time.deltaTime;
-
-        if (tower != null)
+        if (direction.x > 0)
         {
-            float distance = Vector2.Distance(
-                transform.position,
-                tower.transform.position
-            );
+            scale.x = -Mathf.Abs(scale.x);
+        }
+        else if (direction.x < 0)
+        {
+            scale.x = Mathf.Abs(scale.x);
+        }
 
-            if (distance <= attackDistance)
-            {
-                tower.TakeDamage(damage);
-                Destroy(gameObject);
-            }
+        transform.localScale = scale;
+
+        // Move the enemy.
+        transform.position +=
+            direction.normalized * speed * Time.deltaTime;
+
+        float distance = Vector2.Distance(
+            transform.position,
+            tower.transform.position
+        );
+
+        if (distance <= attackDistance)
+        {
+            tower.TakeDamage(damage);
+            Destroy(gameObject);
         }
     }
 
@@ -119,20 +134,26 @@ public class EnemyController : MonoBehaviour
     {
         isDying = true;
 
-        // Stop movement and further collisions.
         Collider2D enemyCollider = GetComponent<Collider2D>();
 
         if (enemyCollider != null)
-        {
             enemyCollider.enabled = false;
-        }
 
         if (spriteRenderer != null)
-        {
             spriteRenderer.color = Color.white;
-        }
 
         yield return new WaitForSeconds(0.15f);
+
+        if (deathEffectPrefab != null)
+        {
+            GameObject effect = Instantiate(
+                deathEffectPrefab,
+                spriteRenderer.bounds.center,
+                Quaternion.identity
+            );
+
+            effect.transform.localScale *= deathEffectScale;
+        }
 
         Destroy(gameObject);
     }

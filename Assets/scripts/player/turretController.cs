@@ -3,6 +3,10 @@ using UnityEngine.InputSystem;
 
 public class TurretController : MonoBehaviour
 {
+    [SerializeField] private ScientistAnimation leftScientist;
+    [SerializeField] private ScientistAnimation rightScientist;
+    [SerializeField] private Animator leftAnimator;
+    [SerializeField] private Animator rightAnimator;
     [SerializeField] private Transform leftTurret;
     [SerializeField] private Transform rightTurret;
 
@@ -36,6 +40,8 @@ public class TurretController : MonoBehaviour
 
         leftTurret.localRotation = Quaternion.Euler(0, 0, leftAngle);
         rightTurret.localRotation = Quaternion.Euler(0, 0, rightAngle);
+        leftScientist.UpdatePose(leftAngle);
+        rightScientist.UpdatePose(-rightAngle);
 
         if (leftFiring && Time.time >= leftNextShot)
         {
@@ -63,11 +69,15 @@ public class TurretController : MonoBehaviour
     public void LeftFire(InputAction.CallbackContext context)
     {
         leftFiring = context.ReadValueAsButton();
+
+        leftAnimator.SetBool("isActive", leftFiring);
     }
 
     public void RightFire(InputAction.CallbackContext context)
     {
         rightFiring = context.ReadValueAsButton();
+
+        rightAnimator.SetBool("isActive", rightFiring);
     }
 
     private void Fire(Transform firePoint, int side)

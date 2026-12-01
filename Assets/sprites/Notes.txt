@@ -1,0 +1,13 @@
+Guns should spin only when firing
+KEYS:
+ Frame 1 is unpressed
+ Frame 3 is pressed
+ Frame 2 is the transition from 1 to 3
+ Frame 4 is the transition from 3 to 1
+
+ TOWER:
+  Tower is split into two halves so the scientist's arms can move independently
+  Frame 1 is 'idle', when the player isn't pressing up or down
+  Frame 2 is 'up', when the player presses up (or W)
+  Frame 4 is 'down', when the player presses down (or S)
+  Frame 3 is a transition frame for when the player goes directly from upwards to downwards movement (or vice versa)
