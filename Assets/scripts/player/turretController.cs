@@ -71,6 +71,7 @@ public class TurretController : MonoBehaviour
         leftFiring = context.ReadValueAsButton();
 
         leftAnimator.SetBool("isActive", leftFiring);
+        TurretAudio.Instance?.SetLeftFiring(leftFiring);
     }
 
     public void RightFire(InputAction.CallbackContext context)
@@ -78,6 +79,7 @@ public class TurretController : MonoBehaviour
         rightFiring = context.ReadValueAsButton();
 
         rightAnimator.SetBool("isActive", rightFiring);
+        TurretAudio.Instance?.SetRightFiring(rightFiring);
     }
 
     private void Fire(Transform firePoint, int side)
