@@ -39,6 +39,8 @@ public class TowerHealth : MonoBehaviour
             .anchoredPosition;
 
         gameOverPanel.SetActive(false);
+
+        MusicManager.Instance?.Stop();
     }
 
     private void Update()
@@ -93,6 +95,10 @@ public class TowerHealth : MonoBehaviour
         {
             GameOver();
         }
+        else
+        {
+            TurretAudio.Instance?.PlayDamage();
+        }
     }
 
     private void UpdateHealthUI()
@@ -108,6 +114,9 @@ public class TowerHealth : MonoBehaviour
         isGameOver = true;
         gameOverTime = Time.unscaledTime;
 
+        TurretAudio.Instance?.PlayTowerDeath();
+        TurretAudio.Instance?.StopAll();
+
         int rounds = enemySpawner.CompletedRounds;
 
         survivalText.text = "You survived " + rounds +
@@ -116,6 +125,8 @@ public class TowerHealth : MonoBehaviour
         gameOverPanel.SetActive(true);
 
         Time.timeScale = 0f;
+
+        MusicManager.Instance?.PlayGameOver();
     }
 
     public void RestartGame()

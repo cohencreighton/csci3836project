@@ -101,6 +101,7 @@ public class EnemyController : MonoBehaviour
         {
             currentHealth--;
             Destroy(other.gameObject);
+            EnemyHitAudio.Instance?.PlayEnemyHit();
 
             if (flashCoroutine != null)
             {
