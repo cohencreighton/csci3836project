@@ -30,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.9, y: 0.9, z: 1}
+  m_LocalScale: {x: 0.75, y: 0.75, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -84,8 +84,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7731319858029216335, guid: c22d3ccca3c9f4394887317b90eabffe, type: 3}
-  m_Color: {r: 0.2028302, g: 0.21220872, b: 1, a: 1}
+  m_Sprite: {fileID: 2434061876800665554, guid: e7bff6eca21a942aba9ab25016eab445, type: 3}
+  m_Color: {r: 0.7, g: 0.7, b: 0.7, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -112,8 +112,8 @@ MonoBehaviour:
   animationSpeed: 0.6
   deathEffectScale: 1.75
   deathEffectPrefab: {fileID: 1033262580860108186, guid: 576438b09c5de42dd90a5cf967aeb337, type: 3}
-  attackDistance: 0.8
-  damage: 2
+  attackDistance: 2
+  damage: 4
   isFlying: 0
   flashDuration: 0.1
 --- !u!95 &3083093230982577270
@@ -126,7 +126,7 @@ Animator:
   m_GameObject: {fileID: 5523734988176256435}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 8c835725562ab4dd1a207c78706bc7ad, type: 2}
+  m_Controller: {fileID: 9100000, guid: 7cff9a4ae881b4255898643a71266942, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -176,7 +176,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
-    oldSize: {x: 5.0666666, y: 3.3333333}
+    oldSize: {x: 8.333333, y: 5}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -184,22 +184,32 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 2.5333335, y: 2.266667}
-      - {x: 0.36654896, y: 2.7347085}
-      - {x: -0.5166135, y: 2.809258}
-      - {x: -0.8000001, y: 2.9154494}
+    - - {x: 3.913305, y: 2.310245}
+      - {x: 3.8067698, y: 2.8004975}
+      - {x: 2.414802, y: 3.0096588}
+      - {x: 0.7587516, y: 3.9548945}
+      - {x: -1.0250242, y: 4.0294437}
+      - {x: -1.4681971, y: 3.9177449}
       - {x: -1.7802567, y: 2.9586544}
-      - {x: -1.881541, y: 2.9135904}
-      - {x: -2.5333335, y: 2.8000002}
+      - {x: -1.5242538, y: 3.935504}
+      - {x: -2.1430094, y: 4.758395}
+      - {x: -3.3322647, y: 4.949851}
+      - {x: -3.2556658, y: 3.9487884}
+      - {x: -4.229944, y: 4.0458555}
+      - {x: -4.045923, y: 3.5480583}
+      - {x: -4.180978, y: 3.244253}
+      - {x: -4.2245035, y: 2.3042827}
+      - {x: -3.862193, y: 2.1874418}
+      - {x: -3.6814227, y: 2.3363335}
       - {x: -2.641346, y: 2.385917}
-      - {x: -2.5333335, y: 1.9333334}
-      - {x: -2.3333335, y: 1.6000001}
-      - {x: -1.2572296, y: 1.6305572}
-      - {x: -1.0703852, y: 0.9962816}
+      - {x: -2.2282872, y: 2.441744}
+      - {x: -2.0863912, y: 2.137463}
+      - {x: -1.3443857, y: 1.2819327}
+      - {x: -1.7676343, y: -0.064117804}
       - {x: -0.58119977, y: 0.96283454}
       - {x: -0.103143275, y: 1.055511}
-      - {x: -1, y: 0}
-      - {x: 1.6666667, y: 0}
-      - {x: 1.3463484, y: 1.3024344}
-      - {x: 2.5333335, y: 1.8000001}
+      - {x: -1.7698793, y: -0.116208136}
+      - {x: 1.9281352, y: -0.043578148}
+      - {x: 1.4044526, y: 1.4331686}
+      - {x: 1.6617723, y: 1.9452603}
   m_UseDelaunayMesh: 1

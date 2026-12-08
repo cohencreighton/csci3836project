@@ -84,8 +84,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7731319858029216335, guid: c22d3ccca3c9f4394887317b90eabffe, type: 3}
-  m_Color: {r: 1, g: 0.5928883, b: 0.11792451, a: 1}
+  m_Sprite: {fileID: -5741754101806918310, guid: 7d43bc99a9dba494cbde76fc53788fbb, type: 3}
+  m_Color: {r: 0.7, g: 0.7, b: 0.7, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -112,7 +112,7 @@ MonoBehaviour:
   animationSpeed: 1.5
   deathEffectScale: 0.75
   deathEffectPrefab: {fileID: 1033262580860108186, guid: 576438b09c5de42dd90a5cf967aeb337, type: 3}
-  attackDistance: 0.8
+  attackDistance: 2
   damage: 1
   isFlying: 0
   flashDuration: 0.1
@@ -126,7 +126,7 @@ Animator:
   m_GameObject: {fileID: 5523734988176256435}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 8c835725562ab4dd1a207c78706bc7ad, type: 2}
+  m_Controller: {fileID: 9100000, guid: f4992dea4d5d44e20bce8699d79cea07, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -176,7 +176,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
-    oldSize: {x: 5.0666666, y: 3.3333333}
+    oldSize: {x: 5, y: 3.3333333}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -184,22 +184,24 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 2.5333335, y: 2.266667}
-      - {x: 0.36654896, y: 2.7347085}
-      - {x: -0.5166135, y: 2.809258}
-      - {x: -0.8000001, y: 2.9154494}
+    - - {x: 2.178974, y: 2.3847868}
+      - {x: -0.12955433, y: 2.3567247}
+      - {x: -0.870973, y: 2.5257707}
+      - {x: -0.94174397, y: 2.8445776}
+      - {x: -1.3250464, y: 3.171707}
       - {x: -1.7802567, y: 2.9586544}
-      - {x: -1.881541, y: 2.9135904}
-      - {x: -2.5333335, y: 2.8000002}
+      - {x: -1.3381898, y: 3.2207017}
+      - {x: -2.3915896, y: 3.0598633}
       - {x: -2.641346, y: 2.385917}
-      - {x: -2.5333335, y: 1.9333334}
-      - {x: -2.3333335, y: 1.6000001}
+      - {x: -2.3679657, y: 2.193197}
+      - {x: -1.8844781, y: 2.2142234}
       - {x: -1.2572296, y: 1.6305572}
-      - {x: -1.0703852, y: 0.9962816}
+      - {x: -1.5428644, y: 0.9490338}
       - {x: -0.58119977, y: 0.96283454}
-      - {x: -0.103143275, y: 1.055511}
+      - {x: -1.520581, y: 0.5357838}
       - {x: -1, y: 0}
-      - {x: 1.6666667, y: 0}
-      - {x: 1.3463484, y: 1.3024344}
-      - {x: 2.5333335, y: 1.8000001}
+      - {x: 1.2414355, y: 0.07087201}
+      - {x: 0.9814735, y: 1.1441648}
+      - {x: 0.42501366, y: 1.5859219}
+      - {x: 2.0136063, y: 1.8944961}
   m_UseDelaunayMesh: 1

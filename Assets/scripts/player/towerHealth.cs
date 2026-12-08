@@ -13,6 +13,8 @@ public class TowerHealth : MonoBehaviour
     [SerializeField] private Slider healthBar;
     [SerializeField] private Image healthBarFill;
     [SerializeField] private TMP_Text healthText;
+    [SerializeField] private Transform groundTarget;
+    [SerializeField] private Transform flyingTarget;
 
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private TMP_Text survivalText;
@@ -161,5 +163,13 @@ public class TowerHealth : MonoBehaviour
             healthBarFill.color =
                 new Color32(229, 57, 53, 255);
         }
+    }
+
+    public Transform GetTarget(bool isFlying)
+    {
+        if (isFlying)
+            return flyingTarget;
+
+        return groundTarget;
     }
 }

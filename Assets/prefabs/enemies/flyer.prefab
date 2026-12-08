@@ -110,8 +110,9 @@ MonoBehaviour:
   speed: 3
   maxHealth: 2
   animationSpeed: 1
+  deathEffectScale: 1
   deathEffectPrefab: {fileID: 1033262580860108186, guid: 576438b09c5de42dd90a5cf967aeb337, type: 3}
-  attackDistance: 0.8
+  attackDistance: 1.5
   damage: 1
   isFlying: 1
   flashDuration: 0.1

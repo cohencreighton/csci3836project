@@ -12,6 +12,7 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private int damage = 1;
     [SerializeField] private bool isFlying = false;
     [SerializeField] private float flashDuration = 0.1f;
+    
     private bool isDying = false;
 
     private SpriteRenderer spriteRenderer;
@@ -20,6 +21,7 @@ public class EnemyController : MonoBehaviour
     private EnemySpawner spawner;
 
     private TowerHealth tower;
+    private Transform target;
 
     private int currentHealth;
 
@@ -28,6 +30,7 @@ public class EnemyController : MonoBehaviour
         spawner = FindAnyObjectByType<EnemySpawner>();
         currentHealth = maxHealth;
         tower = FindAnyObjectByType<TowerHealth>();
+        target = tower.GetTarget(isFlying);
         spriteRenderer = GetComponent<SpriteRenderer>();
 
         if (spriteRenderer != null)
@@ -42,22 +45,23 @@ public class EnemyController : MonoBehaviour
         }
     }
 
+    
     private void Update()
     {
-        if (isDying || tower == null)
+        if (isDying || tower == null || target == null)
             return;
 
         Vector3 direction;
 
         if (isFlying)
         {
-            direction = tower.transform.position - transform.position;
+            direction = target.position - transform.position;
             direction.z = 0f;
         }
         else
         {
             float horizontalDirection =
-                Mathf.Sign(tower.transform.position.x - transform.position.x);
+                Mathf.Sign(target.position.x - transform.position.x);
 
             direction = new Vector3(horizontalDirection, 0f, 0f);
         }
@@ -80,10 +84,21 @@ public class EnemyController : MonoBehaviour
         transform.position +=
             direction.normalized * speed * Time.deltaTime;
 
-        float distance = Vector2.Distance(
-            transform.position,
-            tower.transform.position
-        );
+        float distance;
+
+        if (isFlying)
+        {
+            distance = Vector2.Distance(
+                transform.position,
+                target.position
+            );
+        }
+        else
+        {
+            distance = Mathf.Abs(
+                transform.position.x - target.position.x
+            );
+        }
 
         if (distance <= attackDistance)
         {
@@ -91,6 +106,7 @@ public class EnemyController : MonoBehaviour
             Destroy(gameObject);
         }
     }
+
 
     private void OnTriggerEnter2D(Collider2D other)
     {
