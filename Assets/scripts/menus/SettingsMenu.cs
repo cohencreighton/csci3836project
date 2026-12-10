@@ -62,19 +62,6 @@ public class SettingsMenu : MonoBehaviour
 
     private void Update()
     {
-    if (IsOpen && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
-    {
-        var data = new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current)
-        {
-            position = Mouse.current.position.ReadValue()
-        };
-        var results = new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();
-        UnityEngine.EventSystems.EventSystem.current.RaycastAll(data, results);
-
-        Debug.Log("Click hit " + results.Count + " objects");
-        foreach (var r in results)
-            Debug.Log("Under pointer: " + r.gameObject.name);
-    }
         if (Keyboard.current == null) return;
         if (!Keyboard.current.escapeKey.wasPressedThisFrame) return;
 
