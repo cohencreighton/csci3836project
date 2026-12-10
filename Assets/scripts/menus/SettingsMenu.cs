@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class SettingsMenu : MonoBehaviour
 {
@@ -15,6 +16,7 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private Slider sfxSlider;
     [SerializeField] private Button resumeButton;
     [SerializeField] private Button quitButton;
+    [SerializeField] private Button restartButton;
 
     [SerializeField] private AudioClip previewClip;   
 
@@ -55,10 +57,24 @@ public class SettingsMenu : MonoBehaviour
 
         if (resumeButton != null) resumeButton.onClick.AddListener(Close);
         if (quitButton != null) quitButton.onClick.AddListener(QuitGame);
+        if (restartButton != null) restartButton.onClick.AddListener(RestartGame);
     }
 
     private void Update()
     {
+    if (IsOpen && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+    {
+        var data = new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current)
+        {
+            position = Mouse.current.position.ReadValue()
+        };
+        var results = new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();
+        UnityEngine.EventSystems.EventSystem.current.RaycastAll(data, results);
+
+        Debug.Log("Click hit " + results.Count + " objects");
+        foreach (var r in results)
+            Debug.Log("Under pointer: " + r.gameObject.name);
+    }
         if (Keyboard.current == null) return;
         if (!Keyboard.current.escapeKey.wasPressedThisFrame) return;
 
@@ -98,6 +114,17 @@ public class SettingsMenu : MonoBehaviour
         Time.timeScale = previousTimeScale;
         AudioListener.pause = false;
         MusicManager.Instance?.Stop();
+    }
+
+    public void RestartGame()
+    {
+        IsOpen = false;
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+
+        EnemySpawner.skipTutorial = true;
+
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void QuitGame()

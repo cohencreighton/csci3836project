@@ -19,6 +19,7 @@ public class TowerHealth : MonoBehaviour
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private TMP_Text survivalText;
     [SerializeField] private EnemySpawner enemySpawner;
+    [SerializeField] private Toggle replayTutorialToggle;
 
     private Vector2 originalBarPosition;
     private int currentHealth;
@@ -133,7 +134,7 @@ public class TowerHealth : MonoBehaviour
 
     public void RestartGame()
     {
-        EnemySpawner.skipTutorial = true;
+        EnemySpawner.skipTutorial = replayTutorialToggle == null || !replayTutorialToggle.isOn;
 
         Time.timeScale = 1f;
 
