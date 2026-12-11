@@ -160,8 +160,8 @@ public class EnemySpawner : MonoBehaviour
         float cameraWidth = cameraHeight * mainCamera.aspect;
 
         float x = spawnLeft
-            ? mainCamera.transform.position.x - cameraWidth - 1f
-            : mainCamera.transform.position.x + cameraWidth + 1f;
+            ? mainCamera.transform.position.x - cameraWidth - 5f
+            : mainCamera.transform.position.x + cameraWidth + 5f;
 
         float y = 0f;
 

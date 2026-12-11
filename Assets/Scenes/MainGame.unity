@@ -2145,14 +2145,14 @@ MonoBehaviour:
   leftTutorialGroup: {fileID: 107446681}
   rightTutorialGroup: {fileID: 1110974112}
   tutorialDuration: 8.5
-  enemyPrefab: {fileID: 5523734988176256435, guid: 61211e0550ded422bb7422383445077c, type: 3}
+  enemyPrefab: {fileID: 5523734988176256435, guid: ffe737d43ac3a4fb2997f80a284e96aa, type: 3}
   leftSpawnPoint: {fileID: 121329622}
   rightSpawnPoint: {fileID: 1748282977}
   waveText: {fileID: 490606979}
   spawnInterval: 2
   timeBetweenWaves: 4
   flyingEnemyPrefab: {fileID: 5523734988176256435, guid: 6a7a078aa0b7541ddb67eb5207d43e76, type: 3}
-  flyingSpawnChance: 0.3
+  flyingSpawnChance: 0.15
   runnerEnemyPrefab: {fileID: 5523734988176256435, guid: fbf9c03088c7b49349da72e0a07fa209, type: 3}
   tankEnemyPrefab: {fileID: 5523734988176256435, guid: ffe737d43ac3a4fb2997f80a284e96aa, type: 3}
   maxGroupSize: 3
@@ -7144,7 +7144,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 30, y: -30}
-  m_SizeDelta: {x: 280, y: 35}
+  m_SizeDelta: {x: 700, y: 70}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1627109680
 MonoBehaviour:
