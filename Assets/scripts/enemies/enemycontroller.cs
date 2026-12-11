@@ -115,7 +115,7 @@ public class EnemyController : MonoBehaviour
 
         if (other.GetComponent<Projectile>() != null)
         {
-            currentHealth--;
+            currentHealth -= 2;
             Destroy(other.gameObject);
             EnemyHitAudio.Instance?.PlayEnemyHit();
 

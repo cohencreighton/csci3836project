@@ -934,14 +934,14 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1911961461, guid: 40f07248204444a789c4c0f365d7ddfe, type: 3}
+  m_Sprite: {fileID: -262108834630032882, guid: 9630bb2ebbb134d08b334f33d97cf1bb, type: 3}
   m_Color: {r: 0.09411765, g: 0.17254902, b: 0.21960784, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
   m_Size: {x: 40, y: 2}
   m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 1
+  m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
@@ -8340,7 +8340,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 8419627834983022790, guid: 4b020e0520ed54334a8d9834df6372ba, type: 3}
   leftFirePoint: {fileID: 499210912}
   rightFirePoint: {fileID: 1876652419}
-  fireRate: 0.2
+  fireRate: 0.1
 --- !u!114 &1944932694
 MonoBehaviour:
   m_ObjectHideFlags: 0
